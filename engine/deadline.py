@@ -40,12 +40,12 @@ class DeadlineEngine:
             # An interval T is eligible if:
             # - remaining_hours <= T
             # - T has not been sent yet
-            # - No strictly smaller interval S < T has been sent (time moves forward!)
+            # - No strictly smaller positive interval 0 < S < T has been sent (time moves forward!)
             eligible_thresholds = []
             for threshold in self.reminder_hours:
                 if remaining_hours <= threshold and threshold not in activity.reminders_sent:
                     # Check if any smaller threshold was already sent
-                    if not any(s < threshold for s in activity.reminders_sent):
+                    if not any(0 < s < threshold for s in activity.reminders_sent):
                         eligible_thresholds.append(threshold)
 
             if eligible_thresholds:
